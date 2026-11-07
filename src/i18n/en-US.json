@@ -1,0 +1,7 @@
+{
+  "meta.title": "Spinner",
+  "meta.description": "Indeterminate loading indicator.",
+  "props.size": "Size.",
+  "props.label": "Accessible label.",
+  "examples.BasicDemo": "Basic usage"
+}
