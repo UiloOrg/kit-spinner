@@ -6,7 +6,6 @@ Indeterminate loading indicator.
 
 - Category：Feedback
 - Since：0.1.0
-- Docs：[spinner](../../../docs/en/components/spinner.md)
 
 ## Install
 
@@ -48,10 +47,10 @@ import { USpinner } from '@uilo/kit-spinner';
 
 ### Props
 
-| Prop     | Type     | Default | Description       |
-| -------- | -------- | ------- | ----------------- |
-| `size?`  | `'sm'    | 'md'    | 'lg'`             | `'md'` | Size. |
-| `label?` | `string` | `''`    | Accessible label. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size?` | `'sm' | 'md' | 'lg'` | `'md'` | Size. |
+| `label?` | `string` | `''` | Accessible label. |
 
 ## Examples
 
