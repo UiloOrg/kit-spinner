@@ -47,10 +47,10 @@ import { USpinner } from '@uilo/kit-spinner';
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size?` | `'sm' | 'md' | 'lg'` | `'md'` | Size. |
-| `label?` | `string` | `''` | Accessible label. |
+| Prop     | Type     | Default | Description       |
+| -------- | -------- | ------- | ----------------- |
+| `size?`  | `'sm'    | 'md'    | 'lg'`             | `'md'` | Size. |
+| `label?` | `string` | `''`    | Accessible label. |
 
 ## Examples
 
