@@ -14,7 +14,7 @@ const size = useComponentSize(props, ['sm', 'md', 'lg']);
     class="u-spinner"
     :class="`u-spinner--${size}`"
     role="status"
-    :aria-label="label || undefined"
+    v-bind="label ? { 'aria-label': label } : {}"
   />
 </template>
 
