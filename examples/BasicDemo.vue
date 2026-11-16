@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { USpinner } from '../src';
+import { USpinner } from '@uilo/kit-spinner';
 </script>
 
 <template>
