@@ -6,17 +6,12 @@ Indeterminate loading indicator.
 
 - Category：Feedback
 - Since：0.1.0
+- Repository：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-spinner
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-spinner/style.css';
 ```
 
 ## Usage
@@ -43,15 +38,17 @@ import { USpinner } from '@uilo/kit-spinner';
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop     | Type     | Default | Description       |
-| -------- | -------- | ------- | ----------------- |
-| `size?`  | `'sm'    | 'md'    | 'lg'`             | `'md'` | Size. |
-| `label?` | `string` | `''`    | Accessible label. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
+| Prop       | Type     | Default  | Description       |
+| ---------- | -------- | -------- | ----------------- |
+| `size?`    | `'sm'    | 'md'     | 'lg'              | number` | `'md'` | Size. |
+| `variant?` | `'line'  | 'point'` | `'line'`          | —       |
+| `color?`   | `string` | `—`      | —                 |
+| `label?`   | `string` | `''`     | Accessible label. |

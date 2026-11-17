@@ -1,18 +1,36 @@
 <script setup lang="ts">
 import { useComponentSize } from '@uilo/kit-config';
+import { computed } from 'vue';
 
 import type { Props } from './spinner.types';
 
 const props = withDefaults(defineProps<Props>(), {
   label: '',
+  variant: 'line',
 });
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const size = useComponentSize(
+  {
+    get size(): string | undefined {
+      return typeof props.size === 'number' ? undefined : props.size;
+    },
+  },
+  ['sm', 'md', 'lg'],
+);
+const pixelSize = computed(() => (typeof props.size === 'number' ? `${props.size}px` : undefined));
+const colorStyle = computed(() =>
+  props.color
+    ? props.variant === 'point'
+      ? { background: props.color }
+      : { borderTopColor: props.color }
+    : undefined,
+);
 </script>
 
 <template>
   <span
     class="u-spinner"
-    :class="`u-spinner--${size}`"
+    :class="[`u-spinner--${size}`, `u-spinner--${variant}`]"
+    :style="[pixelSize ? { width: pixelSize, height: pixelSize } : undefined, colorStyle]"
     role="status"
     v-bind="label ? { 'aria-label': label } : {}"
   />
@@ -52,6 +70,47 @@ const size = useComponentSize(props, ['sm', 'md', 'lg']);
 @media (prefers-reduced-motion: reduce) {
   .u-spinner {
     animation-duration: 1.5s;
+  }
+}
+</style>
+
+<style scoped>
+.u-spinner--point {
+  position: relative;
+  border: 0;
+  background: var(--uilo-color-action-primary);
+  animation: u-spinner-pulse 1s ease-in-out infinite;
+}
+
+.u-spinner--point::before,
+.u-spinner--point::after {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  content: '';
+  background: inherit;
+  border-radius: var(--uilo-radius-full);
+  opacity: 0.5;
+}
+
+.u-spinner--point::before {
+  left: calc(-1.5 * var(--uilo-space-2));
+}
+
+.u-spinner--point::after {
+  left: calc(1.5 * var(--uilo-space-2));
+}
+
+@keyframes u-spinner-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-spinner--point {
+    animation: none;
   }
 }
 </style>

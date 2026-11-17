@@ -10,4 +10,13 @@ describe('USpinner', () => {
     expect(wrapper.attributes('aria-label')).toBe('加载中');
     expect(wrapper.classes()).toContain('u-spinner--lg');
   });
+
+  it('支持点状形态、token 颜色与像素尺寸', () => {
+    const wrapper = mount(USpinner, {
+      props: { variant: 'point', color: 'var(--uilo-color-action-danger)', size: 32 },
+    });
+    expect(wrapper.classes()).toContain('u-spinner--point');
+    expect(wrapper.attributes('style')).toContain('--uilo-color-action-danger');
+    expect(wrapper.attributes('style')).toContain('32px');
+  });
 });
