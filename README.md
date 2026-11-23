@@ -6,12 +6,17 @@
 
 - 分类：反馈
 - 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-spinner
+```
+
+按需引入样式：
+
+```ts
+import '@uilo/kit-spinner/style.css';
 ```
 
 ## 使用
@@ -38,10 +43,6 @@ import { USpinner } from '@uilo/kit-spinner';
 </style>
 ```
 
-## 示例
-
-- `BasicDemo.vue`：基础用法
-
 ## API
 
 ### 属性
@@ -52,3 +53,8 @@ import { USpinner } from '@uilo/kit-spinner';
 | `variant?` | `'line'  | 'point'` | `'line'`                             | 形态：环形或三点。 |
 | `color?`   | `string` | `—`      | 颜色；仅接受 `--uilo-*` token 变量。 |
 | `label?`   | `string` | `''`     | 无障碍标签。                         |
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo

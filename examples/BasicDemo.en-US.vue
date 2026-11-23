@@ -4,9 +4,18 @@ import { USpinner } from '@uilo/kit-spinner';
 
 <template>
   <div class="example-row">
-    <USpinner size="sm" />
-    <USpinner />
-    <USpinner size="lg" label="Downloading" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Small size</h3>
+      <USpinner size="sm" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic spinner</h3>
+      <USpinner />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">With text</h3>
+      <USpinner size="lg" label="Downloading" />
+    </section>
   </div>
 </template>
 
@@ -15,5 +24,20 @@ import { USpinner } from '@uilo/kit-spinner';
   display: flex;
   align-items: center;
   gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

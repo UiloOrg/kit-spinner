@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useComponentSize } from '@uilo/kit-config';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 import type { Props } from './spinner.types';
 
@@ -17,23 +17,39 @@ const size = useComponentSize(
   ['sm', 'md', 'lg'],
 );
 const pixelSize = computed(() => (typeof props.size === 'number' ? `${props.size}px` : undefined));
+const sizeStyle = computed(() => {
+  if (!pixelSize.value) return undefined;
+  return props.variant === 'point'
+    ? ({ '--u-spinner-dot': pixelSize.value } as Record<string, string>)
+    : { width: pixelSize.value, height: pixelSize.value };
+});
+const rootEl = ref<HTMLElement | null>(null);
 const colorStyle = computed(() =>
   props.color
     ? props.variant === 'point'
-      ? { background: props.color }
+      ? { color: props.color }
       : { borderTopColor: props.color }
     : undefined,
 );
+
+defineExpose({ root: rootEl });
 </script>
 
 <template>
   <span
+    ref="rootEl"
     class="u-spinner"
     :class="[`u-spinner--${size}`, `u-spinner--${variant}`]"
-    :style="[pixelSize ? { width: pixelSize, height: pixelSize } : undefined, colorStyle]"
+    :style="[sizeStyle, colorStyle]"
     role="status"
     v-bind="label ? { 'aria-label': label } : {}"
-  />
+  >
+    <template v-if="variant === 'point'">
+      <i class="u-spinner__dot" />
+      <i class="u-spinner__dot" />
+      <i class="u-spinner__dot" />
+    </template>
+  </span>
 </template>
 
 <style scoped>
@@ -67,49 +83,64 @@ const colorStyle = computed(() =>
   }
 }
 
+.u-spinner--point {
+  --u-spinner-dot: var(--uilo-space-2);
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--uilo-space-1) * 1.5);
+  width: auto;
+  height: auto;
+  border: 0;
+  color: var(--uilo-color-action-primary);
+  animation: none;
+}
+
+.u-spinner--point.u-spinner--sm {
+  --u-spinner-dot: var(--uilo-space-1);
+}
+
+.u-spinner--point.u-spinner--lg {
+  --u-spinner-dot: calc(var(--uilo-space-2) + var(--uilo-space-1));
+}
+
+.u-spinner__dot {
+  width: var(--u-spinner-dot);
+  height: var(--u-spinner-dot);
+  border-radius: var(--uilo-radius-full);
+  background: currentcolor;
+  animation: u-spinner-dot-bounce 1s ease-in-out infinite;
+}
+
+.u-spinner__dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.u-spinner__dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes u-spinner-dot-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0) scale(0.75);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(calc(var(--uilo-space-1) * -0.5)) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .u-spinner {
     animation-duration: 1.5s;
   }
-}
-</style>
 
-<style scoped>
-.u-spinner--point {
-  position: relative;
-  border: 0;
-  background: var(--uilo-color-action-primary);
-  animation: u-spinner-pulse 1s ease-in-out infinite;
-}
-
-.u-spinner--point::before,
-.u-spinner--point::after {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  content: '';
-  background: inherit;
-  border-radius: var(--uilo-radius-full);
-  opacity: 0.5;
-}
-
-.u-spinner--point::before {
-  left: calc(-1.5 * var(--uilo-space-2));
-}
-
-.u-spinner--point::after {
-  left: calc(1.5 * var(--uilo-space-2));
-}
-
-@keyframes u-spinner-pulse {
-  50% {
-    opacity: 0.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-spinner--point {
+  .u-spinner__dot {
+    opacity: 0.6;
     animation: none;
   }
 }

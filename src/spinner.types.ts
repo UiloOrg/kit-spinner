@@ -18,3 +18,9 @@ export interface Props {
    */
   label?: string;
 }
+
+/** 加载指示暴露。 */
+export interface Expose {
+  /** 根元素。 */
+  root: HTMLElement | null;
+}
