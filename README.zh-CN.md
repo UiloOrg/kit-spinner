@@ -1,0 +1,87 @@
+# USpinner 加载指示
+
+[English](https://github.com/UiloOrg/kit-spinner/blob/main/README.md) | 简体中文
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+不确定进度的加载指示。
+
+- 分类：反馈
+- 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-spinner
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { USpinner } from '@uilo/kit-spinner';
+</script>
+
+<template>
+  <div class="example-row">
+    <section class="demo-item">
+      <h3 class="demo-item__title">小尺寸</h3>
+      <USpinner size="sm" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础指示</h3>
+      <USpinner />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">带文案</h3>
+      <USpinner size="lg" label="正在下载" />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：颜色与形态
+
+## API
+
+### 属性
+
+| 属性       | 类型                             | 默认值   | 说明                                 |
+| ---------- | -------------------------------- | -------- | ------------------------------------ |
+| `size?`    | `'sm' \| 'md' \| 'lg' \| number` | `'md'`   | 尺寸档位或像素值。                   |
+| `variant?` | `'line' \| 'point'`              | `'line'` | 形态：环形或三点。                   |
+| `color?`   | `string`                         | `—`      | 颜色；仅接受 `--uilo-*` token 变量。 |
+| `label?`   | `string`                         | `''`     | 无障碍标签。                         |
+
+### 实例方法
+
+| 方法   | 类型                  | 说明     |
+| ------ | --------------------- | -------- |
+| `root` | `HTMLElement \| null` | 根元素。 |

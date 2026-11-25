@@ -1,22 +1,22 @@
-# USpinner 加载指示
+# USpinner Spinner
 
-简体中文 | [English](https://github.com/UiloOrg/kit-spinner/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-spinner/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-不确定进度的加载指示。
+Indeterminate loading indicator.
 
-- 分类：反馈
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
+- Category：Feedback
+- Since：0.1.0
+- Repository：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-spinner
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -26,16 +26,16 @@ import { USpinner } from '@uilo/kit-spinner';
 <template>
   <div class="example-row">
     <section class="demo-item">
-      <h3 class="demo-item__title">小尺寸</h3>
+      <h3 class="demo-item__title">Small size</h3>
       <USpinner size="sm" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">基础指示</h3>
+      <h3 class="demo-item__title">Basic spinner</h3>
       <USpinner />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">带文案</h3>
-      <USpinner size="lg" label="正在下载" />
+      <h3 class="demo-item__title">With text</h3>
+      <USpinner size="lg" label="Downloading" />
     </section>
   </div>
 </template>
@@ -64,24 +64,24 @@ import { USpinner } from '@uilo/kit-spinner';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：颜色与形态
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Color and variant
 
 ## API
 
-### 属性
+### Props
 
-| 属性       | 类型                             | 默认值   | 说明                                 |
-| ---------- | -------------------------------- | -------- | ------------------------------------ |
-| `size?`    | `'sm' \| 'md' \| 'lg' \| number` | `'md'`   | 尺寸档位或像素值。                   |
-| `variant?` | `'line' \| 'point'`              | `'line'` | 形态：环形或三点。                   |
-| `color?`   | `string`                         | `—`      | 颜色；仅接受 `--uilo-*` token 变量。 |
-| `label?`   | `string`                         | `''`     | 无障碍标签。                         |
+| Prop       | Type                             | Default  | Description       |
+| ---------- | -------------------------------- | -------- | ----------------- |
+| `size?`    | `'sm' \| 'md' \| 'lg' \| number` | `'md'`   | Size.             |
+| `variant?` | `'line' \| 'point'`              | `'line'` | —                 |
+| `color?`   | `string`                         | `—`      | —                 |
+| `label?`   | `string`                         | `''`     | Accessible label. |
 
-### 实例方法
+### Exposed API
 
-| 方法   | 类型                  | 说明     |
-| ------ | --------------------- | -------- |
-| `root` | `HTMLElement \| null` | 根元素。 |
+| Method | Type                  | Description |
+| ------ | --------------------- | ----------- |
+| `root` | `HTMLElement \| null` | —           |
