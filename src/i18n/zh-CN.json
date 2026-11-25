@@ -1,3 +1,5 @@
 {
+  "meta.title": "加载指示",
+  "meta.description": "不确定进度的加载指示。",
   "examples.FeaturesDemo": "颜色与形态"
 }

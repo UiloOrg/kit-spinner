@@ -1,2 +1,2 @@
 export { default as USpinner } from './USpinner.vue';
-export type { Expose as SpinnerExpose, Props as SpinnerProps } from './spinner.types';
+export type { Expose as SpinnerExpose, Props as SpinnerProps } from './USpinner.vue';
