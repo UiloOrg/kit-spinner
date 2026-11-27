@@ -9,6 +9,7 @@
 - 分类：反馈
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
+- 文档：[uilo.dev/zh-CN/components/spinner](https://uilo.dev/zh-CN/components/spinner)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-spinner
 ```
 
 ## 使用
+
+```ts
+import { USpinner } from '@uilo/kit-spinner';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -64,10 +73,49 @@ import { USpinner } from '@uilo/kit-spinner';
 </style>
 ```
 
-## 示例
+### 颜色与形态
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：颜色与形态
+```vue
+<script setup lang="ts">
+import { USpinner } from '@uilo/kit-spinner';
+</script>
+
+<template>
+  <div class="spinner-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义颜色</h3>
+      <USpinner variant="line" color="var(--uilo-color-action-primary)" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">点状形态</h3>
+      <USpinner variant="point" />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.spinner-features {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 

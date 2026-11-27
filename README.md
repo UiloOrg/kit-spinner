@@ -9,6 +9,7 @@ Indeterminate loading indicator.
 - Category：Feedback
 - Since：0.1.0
 - Repository：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
+- Documentation：[uilo.dev/components/spinner](https://uilo.dev/components/spinner)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-spinner
 ```
 
 ## Usage
+
+```ts
+import { USpinner } from '@uilo/kit-spinner';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -64,10 +73,49 @@ import { USpinner } from '@uilo/kit-spinner';
 </style>
 ```
 
-## Examples
+### Color and variant
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Color and variant
+```vue
+<script setup lang="ts">
+import { USpinner } from '@uilo/kit-spinner';
+</script>
+
+<template>
+  <div class="spinner-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Custom color</h3>
+      <USpinner variant="line" color="var(--uilo-color-action-primary)" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Point</h3>
+      <USpinner variant="point" />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.spinner-features {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 
