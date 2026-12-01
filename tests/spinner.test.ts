@@ -1,5 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { h } from 'vue';
+
+import { UiloConfigProvider, enUS, zhCN } from '@uilo/kit-config';
 
 import USpinner from '../src/USpinner.vue';
 
@@ -8,7 +11,25 @@ describe('USpinner', () => {
     const wrapper = mount(USpinner, { props: { size: 'lg', label: '加载中' } });
     expect(wrapper.attributes('role')).toBe('status');
     expect(wrapper.attributes('aria-label')).toBe('加载中');
+    expect(wrapper.attributes('aria-busy')).toBe('true');
     expect(wrapper.classes()).toContain('u-spinner--lg');
+  });
+
+  it('未传 label 时使用当前语言默认文案', () => {
+    const zh = mount(USpinner);
+    expect(zh.attributes('aria-label')).toBe('加载中…');
+
+    const en = mount(UiloConfigProvider, {
+      props: { config: { locale: enUS, localeName: 'en-US' } },
+      slots: { default: () => h(USpinner) },
+    });
+    expect(en.find('.u-spinner').attributes('aria-label')).toBe('Loading…');
+
+    const custom = mount(UiloConfigProvider, {
+      props: { config: { locale: zhCN, localeName: 'zh-CN' } },
+      slots: { default: () => h(USpinner, { label: '同步中' }) },
+    });
+    expect(custom.find('.u-spinner').attributes('aria-label')).toBe('同步中');
   });
 
   it('支持点状形态、token 颜色与像素尺寸', () => {

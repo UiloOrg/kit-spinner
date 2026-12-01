@@ -28,13 +28,15 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { computed, ref } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   label: '',
   variant: 'line',
 });
+const { locale } = useUiloLocale();
+const accessibleLabel = computed(() => props.label || locale.value.common.loading);
 const size = useComponentSize(
   {
     get size(): string | undefined {
@@ -69,7 +71,9 @@ defineExpose({ root: rootEl });
     :class="[`u-spinner--${size}`, `u-spinner--${variant}`]"
     :style="[sizeStyle, colorStyle]"
     role="status"
-    v-bind="label ? { 'aria-label': label } : {}"
+    aria-live="polite"
+    aria-busy="true"
+    :aria-label="accessibleLabel"
   >
     <template v-if="variant === 'point'">
       <i class="u-spinner__dot" />

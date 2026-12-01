@@ -121,12 +121,12 @@ import { USpinner } from '@uilo/kit-spinner';
 
 ### Props
 
-| Prop       | Type                             | Default  | Description       |
-| ---------- | -------------------------------- | -------- | ----------------- |
-| `size?`    | `'sm' \| 'md' \| 'lg' \| number` | `'md'`   | Size.             |
-| `variant?` | `'line' \| 'point'`              | `'line'` | —                 |
-| `color?`   | `string`                         | `—`      | —                 |
-| `label?`   | `string`                         | `''`     | Accessible label. |
+| Prop       | Type                             | Default  | Description                                                      |
+| ---------- | -------------------------------- | -------- | ---------------------------------------------------------------- |
+| `size?`    | `'sm' \| 'md' \| 'lg' \| number` | `'md'`   | Size token or pixel value.                                       |
+| `variant?` | `'line' \| 'point'`              | `'line'` | Shape: ring or three dots.                                       |
+| `color?`   | `string`                         | `—`      | Color; only `--uilo-*` token variables are accepted.             |
+| `label?`   | `string`                         | `''`     | Accessible label; defaults to the current locale's loading text. |
 
 ### Exposed API
 

@@ -1,5 +1,10 @@
 {
   "meta.title": "加载指示",
   "meta.description": "不确定进度的加载指示。",
+  "props.size": "尺寸档位或像素值。",
+  "props.variant": "形态：环形或三点。",
+  "props.color": "颜色；仅接受 `--uilo-*` token 变量。",
+  "props.label": "无障碍标签；未传时使用当前语言的“加载中…”。",
+  "examples.BasicDemo": "基础用法",
   "examples.FeaturesDemo": "颜色与形态"
 }

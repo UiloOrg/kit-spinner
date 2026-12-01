@@ -1,8 +1,10 @@
 {
   "meta.title": "Spinner",
   "meta.description": "Indeterminate loading indicator.",
-  "props.size": "Size.",
-  "props.label": "Accessible label.",
+  "props.size": "Size token or pixel value.",
+  "props.variant": "Shape: ring or three dots.",
+  "props.color": "Color; only `--uilo-*` token variables are accepted.",
+  "props.label": "Accessible label; defaults to the current locale's loading text.",
   "examples.BasicDemo": "Basic usage",
   "examples.FeaturesDemo": "Color and variant"
 }
