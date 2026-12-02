@@ -28,22 +28,24 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { computed, ref } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   label: '',
   variant: 'line',
 });
+const props = useComponentProps('USpinner', rawProps);
 const { locale } = useUiloLocale();
 const accessibleLabel = computed(() => props.label || locale.value.common.loading);
-const size = useComponentSize(
+const resolvedSize = useComponentSize(
   {
     get size(): string | undefined {
       return typeof props.size === 'number' ? undefined : props.size;
     },
   },
   ['sm', 'md', 'lg'],
+  'USpinner',
 );
 const pixelSize = computed(() => (typeof props.size === 'number' ? `${props.size}px` : undefined));
 const sizeStyle = computed(() => {
@@ -68,7 +70,7 @@ defineExpose({ root: rootEl });
   <span
     ref="rootEl"
     class="u-spinner"
-    :class="[`u-spinner--${size}`, `u-spinner--${variant}`]"
+    :class="[`u-spinner--${resolvedSize}`, `u-spinner--${variant}`]"
     :style="[sizeStyle, colorStyle]"
     role="status"
     aria-live="polite"
