@@ -18,8 +18,7 @@ import { USpinner } from '@uilo/kit-spinner';
 <style scoped>
 .spinner-features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
-  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-6);
 }
 

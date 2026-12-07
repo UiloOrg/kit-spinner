@@ -22,7 +22,7 @@ import { USpinner } from '@uilo/kit-spinner';
 <style scoped>
 .example-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-4);
 }
 
