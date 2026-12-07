@@ -21,15 +21,14 @@ import { USpinner } from '@uilo/kit-spinner';
 
 <style scoped>
 .example-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
   gap: var(--uilo-space-4);
 }
 
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }

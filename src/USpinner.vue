@@ -47,7 +47,9 @@ const resolvedSize = useComponentSize(
   ['sm', 'md', 'lg'],
   'USpinner',
 );
-const pixelSize = computed(() => (typeof props.size === 'number' ? `${props.size}px` : undefined));
+const pixelSize = computed(() =>
+  typeof props.size === 'number' ? `calc(${props.size} * var(--uilo-unit))` : undefined,
+);
 const sizeStyle = computed(() => {
   if (!pixelSize.value) return undefined;
   return props.variant === 'point'
@@ -88,26 +90,26 @@ defineExpose({ root: rootEl });
 <style scoped>
 .u-spinner {
   display: inline-block;
-  border: 2px solid var(--uilo-color-border-strong);
+  border: var(--uilo-border-width-strong) solid var(--uilo-color-border-strong);
   border-top-color: var(--uilo-color-action-primary);
   border-radius: var(--uilo-radius-full);
   animation: u-spinner-rotate var(--uilo-duration-slow) linear infinite;
 }
 
 .u-spinner--sm {
-  width: 14px;
-  height: 14px;
+  width: var(--uilo-size-14);
+  height: var(--uilo-size-14);
 }
 
 .u-spinner--md {
-  width: 20px;
-  height: 20px;
+  width: var(--uilo-size-20);
+  height: var(--uilo-size-20);
 }
 
 .u-spinner--lg {
-  width: 28px;
-  height: 28px;
-  border-width: 3px;
+  width: var(--uilo-size-28);
+  height: var(--uilo-size-28);
+  border-width: var(--uilo-border-width-heavy);
 }
 
 @keyframes u-spinner-rotate {

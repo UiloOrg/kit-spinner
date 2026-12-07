@@ -38,6 +38,6 @@ describe('USpinner', () => {
     });
     expect(wrapper.classes()).toContain('u-spinner--point');
     expect(wrapper.attributes('style')).toContain('--uilo-color-action-danger');
-    expect(wrapper.attributes('style')).toContain('32px');
+    expect(wrapper.attributes('style')).toContain('calc(32 * var(--uilo-unit))');
   });
 });
