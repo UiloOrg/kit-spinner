@@ -29,6 +29,7 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, ref } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
@@ -47,9 +48,7 @@ const resolvedSize = useComponentSize(
   ['sm', 'md', 'lg'],
   'USpinner',
 );
-const pixelSize = computed(() =>
-  typeof props.size === 'number' ? `calc(${props.size} * var(--uilo-unit))` : undefined,
-);
+const pixelSize = computed(() => (typeof props.size === 'number' ? px(props.size) : undefined));
 const sizeStyle = computed(() => {
   if (!pixelSize.value) return undefined;
   return props.variant === 'point'

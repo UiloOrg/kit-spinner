@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # USpinner Spinner
 
 English | [简体中文](https://github.com/UiloOrg/kit-spinner/blob/main/README.zh-CN.md)
@@ -51,15 +58,14 @@ import { USpinner } from '@uilo/kit-spinner';
 
 <style scoped>
 .example-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-4);
 }
 
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }
@@ -95,15 +101,14 @@ import { USpinner } from '@uilo/kit-spinner';
 
 <style scoped>
 .spinner-features {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--uilo-size-160), 100%), 1fr));
   gap: var(--uilo-space-6);
 }
 
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }
