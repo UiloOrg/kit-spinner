@@ -16,7 +16,7 @@
 - 分类：反馈
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
-- 文档：[uilo.dev/zh-CN/components/spinner](https://uilo.dev/zh-CN/components/spinner)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/spinner](https://uiloorg.github.io/kit/zh-CN/components/spinner)
 
 ## 安装
 

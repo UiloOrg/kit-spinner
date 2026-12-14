@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-spinner/blob/main/README
 
 Indeterminate loading indicator.
 
-- Category：Feedback
-- Since：0.1.0
-- Repository：[UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
-- Documentation：[uilo.dev/components/spinner](https://uilo.dev/components/spinner)
+- Category: Feedback
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-spinner](https://github.com/UiloOrg/kit-spinner)
+- Documentation: [uiloorg.github.io/kit/components/spinner](https://uiloorg.github.io/kit/components/spinner)
 
 ## Install
 
