@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-spinner/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 不确定进度的加载指示。
 
 - 分类：反馈
