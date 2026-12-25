@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-spinner",
   "version": "1.0.0",
-  "description": "Uilo base-vue USpinner 组件",
+  "description": "USpinner component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
